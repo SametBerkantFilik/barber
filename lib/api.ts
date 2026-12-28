@@ -1,44 +1,67 @@
-import type { Reservation } from "@/types";
+import type { Reservation, TimeSlot } from "@/types";
 
-export type ReservationPayload = Omit<Reservation, "id" | "createdAt">;
+export interface ReservationPayload {
+  serviceId: string;
+  barberId: string;
+  date: string;
+  time: string;
+  name: string;
+  phone: string;
+  email: string;
+  note: string;
+  turnstileToken?: string;
+}
 
-/** Slots already booked for a barber on a given date (server-backed). */
-export async function getAvailability(
-  barberId: string,
-  date: string,
-): Promise<string[]> {
+export interface AvailabilityResult {
+  slots: TimeSlot[];
+  dayClosed: boolean;
+  publicMessage: string | null;
+  durationMinutes?: number;
+  error?: boolean;
+}
+
+export async function getAvailability(barberId: string, serviceId: string, date: string): Promise<AvailabilityResult> {
+  const query = new URLSearchParams({ barberId, serviceId, date });
+  const failure = { slots: [], dayClosed: false, publicMessage: null, error: true };
   try {
-    const res = await fetch(
-      `/api/availability?barberId=${encodeURIComponent(barberId)}&date=${encodeURIComponent(date)}`,
-      { cache: "no-store" },
-    );
-    if (!res.ok) return [];
-    const data = await res.json();
-    return Array.isArray(data.taken) ? data.taken : [];
+    const response = await fetch("/api/availability?" + query, { cache: "no-store" });
+    if (!response.ok) return failure;
+    const data = await response.json();
+    return {
+      slots: Array.isArray(data.slots) ? data.slots : [],
+      dayClosed: Boolean(data.dayClosed),
+      publicMessage: typeof data.publicMessage === "string" ? data.publicMessage : null,
+      durationMinutes: Number(data.durationMinutes) || undefined,
+    };
   } catch {
-    return [];
+    return failure;
   }
 }
 
+export interface ReservationReceipt extends Pick<Reservation, "name" | "date" | "time" | "endTime" | "durationMinutes" | "status"> {
+  serviceName: string;
+  barberName: string;
+}
+
 export type SubmitResult =
-  | { ok: true }
+  | { ok: true; trackingPath: string; reservation: ReservationReceipt }
   | { ok: false; error: string; conflict?: boolean };
 
-export async function submitReservation(
-  payload: ReservationPayload,
-): Promise<SubmitResult> {
+export async function submitReservation(payload: ReservationPayload): Promise<SubmitResult> {
   try {
-    const res = await fetch("/api/reservations", {
+    const response = await fetch("/api/reservations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    if (res.ok) return { ok: true };
-    const data = await res.json().catch(() => ({}));
+    const data = await response.json().catch(() => null);
+    if (response.ok && data?.reservation && typeof data.trackingPath === "string") {
+      return { ok: true, trackingPath: data.trackingPath, reservation: data.reservation };
+    }
     return {
       ok: false,
-      error: data.error || "Bir hata oluştu. Lütfen tekrar deneyin.",
-      conflict: res.status === 409,
+      error: data?.error || "Bir hata oluştu. Lütfen tekrar deneyin.",
+      conflict: response.status === 409,
     };
   } catch {
     return { ok: false, error: "Sunucuya ulaşılamadı. Bağlantınızı kontrol edin." };

@@ -1,0 +1,369 @@
+{
+  "services": [
+    {
+      "id": "haircut",
+      "name": "Saç Tıraşı",
+      "description": "Yüz formu, saç yapısı ve günlük kullanıma göre net, dengeli ve kişiye uyarlanmış kesim.",
+      "price": 700,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 10,
+      "icon": "scissors",
+      "durationMinutes": 30
+    },
+    {
+      "id": "beard",
+      "name": "Sakal Tıraşı",
+      "description": "Sakal çizgilerini temizleyen, yüz formunu belirginleştiren kontrollü sakal bakımı.",
+      "price": 400,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 20,
+      "icon": "razor",
+      "durationMinutes": 25
+    },
+    {
+      "id": "combo",
+      "name": "Saç + Sakal",
+      "description": "Saç ve sakalı aynı görünüm dili içinde tamamlayan bütünlüklü bakım.",
+      "price": 1000,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 30,
+      "icon": "combo",
+      "durationMinutes": 55
+    },
+    {
+      "id": "brow",
+      "name": "Altın Oran Kaş Alımı",
+      "description": "Yüz oranlarını gözeten, doğal görünümü koruyan kaş düzenleme uygulaması.",
+      "price": 400,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 40,
+      "icon": "brow",
+      "durationMinutes": 30
+    },
+    {
+      "id": "blowdry",
+      "name": "Fön",
+      "description": "Kesim ve saç yapısına uygun, kontrollü ve kalıcı şekillendirme.",
+      "price": 300,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 50,
+      "icon": "dryer",
+      "durationMinutes": 30
+    },
+    {
+      "id": "kids",
+      "name": "Çocuk Tıraşı",
+      "description": "Çocuklara uygun tempoda, sakin ve kontrollü ilerleyen saç kesimi.",
+      "price": 500,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 60,
+      "icon": "scissors",
+      "durationMinutes": 20
+    },
+    {
+      "id": "skin-care",
+      "name": "Cilt Bakımı",
+      "description": "Cildin ihtiyaçlarına odaklanan, bakım odasında uygulanan profesyonel bakım deneyimi.",
+      "price": 1500,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 70,
+      "icon": "face",
+      "durationMinutes": 60
+    },
+    {
+      "id": "onsite",
+      "name": "Evde / Yerinde Tıraş",
+      "description": "Yerinde tıraş hizmetimizin ücreti; hizmetin gerçekleştirileceği konum, mesafe ve talep edilen işlemlere göre belirlenmektedir. Detaylı bilgi ve fiyatlandırma için bizimle WhatsApp üzerinden iletişime geçebilirsiniz.",
+      "price": null,
+      "priceLabel": "Fiyat konum ve hizmete göre değişir",
+      "active": true,
+      "bookable": false,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 80,
+      "icon": "pin",
+      "whatsappOnly": true,
+      "durationMinutes": 60
+    },
+    {
+      "id": "manicure-pedicure",
+      "name": "Manikür & Pedikür",
+      "description": "El ve ayak bakımını tek seansta bir araya getiren kapsamlı bakım hizmeti.",
+      "price": 1500,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 90,
+      "icon": "hand",
+      "durationMinutes": 120
+    },
+    {
+      "id": "manicure",
+      "name": "Manikür",
+      "description": "Bakımlı ve temiz bir görünüm için profesyonel el ve tırnak bakımı.",
+      "price": 700,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 100,
+      "icon": "hand",
+      "durationMinutes": 60
+    },
+    {
+      "id": "pedicure",
+      "name": "Pedikür",
+      "description": "Konfor ve bakım odağında profesyonel ayak bakımı.",
+      "price": 900,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 110,
+      "icon": "care",
+      "durationMinutes": 60
+    },
+    {
+      "id": "hair-care",
+      "name": "Saç Bakımı",
+      "description": "Saçın görünümünü ve bakım hissini destekleyen tamamlayıcı uygulama.",
+      "price": 1000,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 120,
+      "icon": "hair",
+      "durationMinutes": 40
+    },
+    {
+      "id": "face-mask",
+      "name": "Yüz Maskesi",
+      "description": "Bakım rutininin kısa ve etkili tamamlayıcısı olan yüz maskesi uygulaması.",
+      "price": 200,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 130,
+      "icon": "mask",
+      "durationMinutes": 30
+    },
+    {
+      "id": "hair-mask",
+      "name": "Saç Maskesi",
+      "description": "Saçın bakım ihtiyacına yönelik yoğunlaştırılmış tamamlayıcı maske uygulaması.",
+      "price": 400,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": false,
+      "sortOrder": 140,
+      "icon": "hair",
+      "durationMinutes": 30
+    },
+    {
+      "id": "full-package",
+      "name": "Full Paket",
+      "description": "Studio Zenit bakım ritüelini tek randevuda bir araya getiren kapsamlı premium paket.",
+      "price": 4000,
+      "active": true,
+      "bookable": true,
+      "status": "active",
+      "featured": true,
+      "sortOrder": 150,
+      "icon": "zenit",
+      "packageItems": [
+        "Saç tıraşı",
+        "Sakal tıraşı",
+        "Manikür",
+        "Pedikür",
+        "Cilt bakımı",
+        "Kaş alımı"
+      ],
+      "durationMinutes": 180
+    },
+    {
+      "id": "vip",
+      "name": "VIP Hizmeti",
+      "description": "Studio Zenit'in özel servis deneyimi üzerinde çalışıyoruz.",
+      "price": null,
+      "priceLabel": "Yakında",
+      "active": true,
+      "bookable": false,
+      "status": "coming_soon",
+      "featured": false,
+      "sortOrder": 160,
+      "icon": "crown",
+      "durationMinutes": 90
+    },
+    {
+      "id": "ladies",
+      "name": "Bayan Kuaför",
+      "description": "Yeni hizmet alanımız hazırlık aşamasında.",
+      "price": null,
+      "priceLabel": "Çok yakında",
+      "active": true,
+      "bookable": false,
+      "status": "coming_soon",
+      "featured": false,
+      "sortOrder": 170,
+      "icon": "spark",
+      "durationMinutes": 60
+    }
+  ],
+  "barbers": [
+    {
+      "id": "mehmet",
+      "name": "Ahmet Gözübüyük",
+      "bookingName": "Ahmet Gözübüyük",
+      "title": "Kurucu / Berber",
+      "image": "/ahmet.jpeg",
+      "imageAlt": "Studio Zenit kurucusu ve berberi Ahmet Gözübüyük",
+      "accent": "#c6a464",
+      "active": true,
+      "about": {
+        "experience": "",
+        "specialties": "",
+        "services": "",
+        "style": "",
+        "bio": ""
+      },
+      "serviceIds": [
+        "haircut",
+        "beard",
+        "combo",
+        "kids",
+        "hair-care"
+      ]
+    },
+    {
+      "id": "kemal",
+      "name": "Studio Zenit Berberi",
+      "bookingName": "Studio Zenit Berberi · 01",
+      "title": "Berber",
+      "image": "/calisan1.jpeg",
+      "imageAlt": "Studio Zenit ekibindeki berber",
+      "accent": "#8b9fa4",
+      "active": true,
+      "about": {
+        "experience": "",
+        "specialties": "",
+        "services": "",
+        "style": "",
+        "bio": ""
+      },
+      "serviceIds": [
+        "haircut",
+        "beard",
+        "combo",
+        "kids",
+        "hair-care"
+      ]
+    },
+    {
+      "id": "can",
+      "name": "Studio Zenit Berberi",
+      "bookingName": "Studio Zenit Berberi · 02",
+      "title": "Berber",
+      "image": "/calisan2.jpeg",
+      "imageAlt": "Studio Zenit ekibindeki berber",
+      "accent": "#9a8066",
+      "active": true,
+      "about": {
+        "experience": "",
+        "specialties": "",
+        "services": "",
+        "style": "",
+        "bio": ""
+      },
+      "serviceIds": [
+        "haircut",
+        "beard",
+        "combo",
+        "kids",
+        "hair-care"
+      ]
+    }
+  ],
+  "contact": {
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "address": "",
+    "mapsUrl": "",
+    "instagram": "",
+    "showWorkingHours": false
+  },
+  "notifications": {
+    "emailEnabled": false,
+    "recipientEmail": "",
+    "customerEmailEnabled": true
+  },
+  "bookingPolicy": {
+    "minLeadMinutes": 30,
+    "maxAdvanceDays": 90,
+    "maxActiveReservationsPerContact": 5
+  },
+  "workingHours": {
+    "monday": {
+      "enabled": true,
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "tuesday": {
+      "enabled": true,
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "wednesday": {
+      "enabled": true,
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "thursday": {
+      "enabled": true,
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "friday": {
+      "enabled": true,
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "saturday": {
+      "enabled": true,
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "sunday": {
+      "enabled": true,
+      "open": "10:00",
+      "close": "20:00"
+    }
+  },
+  "slotIntervalMinutes": 30,
+  "closures": []
+}

@@ -1,0 +1,8 @@
+Studio Zenit production hardening final patch — 2026-08-07
+
+Bu paket .env.local, data/, package-lock.json, node_modules ve build çıktısı içermez.
+Mevcut .env.local ve MySQL veriniz korunur.
+package.json Nodemailer'i exact 9.0.3'e sabitler; paketi uyguladıktan sonra npm install ile lock dosyasını yerel makinenizde güncelleyin ve npm run deps:check çalıştırın.
+DB şema/migration güncellemeleri için npm run db:setup çalıştırın.
+Canlı yayın öncesi npm run preflight:strict kullanın; Turnstile, güçlü admin secret/parolası, retention ve gerçek işletme/KVKK iletişim bilgileri gibi deployment girdileri eksikse bilerek başarısız olur.
+Legacy data silme önce dry-run: npm run data:cleanup. DB backup sonrasında ancak çıktıyı doğruladıktan sonra npm run data:cleanup:apply kullanın.

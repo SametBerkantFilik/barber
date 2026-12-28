@@ -168,7 +168,8 @@ button:disabled {
   box-shadow: 0 0 0 3px rgba(198, 164, 100, 0.1);
 }
 
-input[type="date"] {
+input[type="date"],
+input[type="time"] {
   color-scheme: dark;
 }
 

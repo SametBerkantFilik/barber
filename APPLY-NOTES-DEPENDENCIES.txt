@@ -1,0 +1,13 @@
+Studio Zenit dependency security hotfix - 2026-08-10
+
+- Next.js 16.2.12 -> 16.3.0 stable
+- eslint-config-next -> 16.3.0
+- React / React DOM 19.2.8 korunur
+- Nodemailer 9.0.3 korunur
+- npm overrides:
+  postcss 8.5.23
+  nanoid 3.3.17
+  sharp 0.35.3
+- dependency-check.mjs bu sürümleri package-lock üzerinde doğrular.
+
+Bu paket .env.local, data/, package-lock.json veya MySQL verisi içermez.

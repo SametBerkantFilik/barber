@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Randevu Yönetimi",
-  description: "Studio Zenit personel randevu yönetim paneli.",
+  title: "İşletme Yönetim Paneli",
+  description: "Studio Zenit randevu, hizmet, çalışma takvimi ve iletişim yönetim paneli.",
   robots: {
     index: false,
     follow: false,

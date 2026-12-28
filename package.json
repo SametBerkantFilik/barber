@@ -8,13 +8,25 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck"
+    "check": "npm run lint && npm run typecheck",
+    "db:setup": "node scripts/db-setup.mjs",
+    "db:check": "node scripts/db-check.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "deps:check": "node scripts/dependency-check.mjs",
+    "data:cleanup": "node scripts/cleanup-legacy-data.mjs",
+    "data:cleanup:apply": "node scripts/cleanup-legacy-data.mjs --apply",
+    "privacy:cleanup": "node scripts/privacy-cleanup.mjs",
+    "privacy:cleanup:apply": "node scripts/privacy-cleanup.mjs --apply",
+    "preflight:strict": "node scripts/preflight.mjs --strict"
   },
   "dependencies": {
     "framer-motion": "^12.42.0",
-    "next": "16.2.9",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "next": "16.3.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "mysql2": "^3.23.2",
+    "nodemailer": "9.0.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -22,8 +34,14 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.9",
+    "eslint-config-next": "16.3.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@types/nodemailer": "^8.0.1"
+  },
+  "overrides": {
+    "postcss": "8.5.23",
+    "nanoid": "3.3.17",
+    "sharp": "0.35.3"
   }
 }

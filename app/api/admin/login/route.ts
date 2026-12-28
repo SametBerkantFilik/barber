@@ -2,22 +2,35 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import {
   ADMIN_COOKIE,
+  ADMIN_SESSION_MAX_AGE,
   createAdminSessionToken,
   getAdminPassword,
+  registerAdminSession,
   verifyAdminPassword,
 } from "@/lib/server/auth";
+import { clientAddress, consumeRateLimit } from "@/lib/server/rateLimit";
+import { readJsonBodyLimited, rejectCrossSiteMutation } from "@/lib/server/requestSecurity";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  let password = "";
-  try {
-    const body = await request.json();
-    password = String(body.password || "");
-  } catch {
-    return NextResponse.json({ error: "Geçersiz istek" }, { status: 400 });
+  const originError = rejectCrossSiteMutation(request);
+  if (originError) return originError;
+  const address = clientAddress(request);
+  const perClient = consumeRateLimit(`admin-login:${address}`, address === "unknown" ? 5 : 8, 15 * 60 * 1000);
+  const global = consumeRateLimit("admin-login:global", 80, 15 * 60 * 1000);
+  const rate = !perClient.allowed ? perClient : global;
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Çok fazla giriş denemesi. Lütfen biraz sonra tekrar deneyin." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfter), "Cache-Control": "no-store" } },
+    );
   }
+
+  const parsed = await readJsonBodyLimited<{ password?: unknown }>(request, 4 * 1024);
+  if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: parsed.status, headers: { "Cache-Control": "no-store" } });
+  const password = String(parsed.data.password || "");
 
   if (!getAdminPassword()) {
     return NextResponse.json(
@@ -31,7 +44,7 @@ export async function POST(request: Request) {
   }
 
   const sessionToken = createAdminSessionToken();
-  if (!sessionToken) {
+  if (!sessionToken || !(await registerAdminSession(sessionToken))) {
     return NextResponse.json({ error: "Oturum oluşturulamadı" }, { status: 503 });
   }
 
@@ -41,7 +54,7 @@ export async function POST(request: Request) {
     sameSite: "strict",
     path: "/",
     secure: process.env.NODE_ENV === "production",
-    maxAge: 60 * 60 * 8,
+    maxAge: ADMIN_SESSION_MAX_AGE,
   });
 
   return NextResponse.json(
